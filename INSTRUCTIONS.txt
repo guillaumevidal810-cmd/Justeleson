@@ -1,0 +1,76 @@
+════════════════════════════════════════════════════════════
+  JUSTE LE SON  —  Instructions de compilation et déploiement
+════════════════════════════════════════════════════════════
+
+PRÉREQUIS
+─────────
+Vous devez compiler séparément sur chaque plateforme :
+  • L'exécutable Windows doit être compilé sur un PC Windows
+  • L'application Mac doit être compilée sur un Mac
+
+────────────────────────────────────────────────────────────
+  COMPILATION — WINDOWS
+────────────────────────────────────────────────────────────
+
+1. Installez Python (si ce n'est pas déjà fait)
+   → https://python.org  (cochez "Add Python to PATH" à l'installation)
+
+2. Téléchargez FFmpeg pour Windows
+   → https://www.gyan.dev/ffmpeg/builds/
+   → Téléchargez "ffmpeg-release-essentials.zip"
+   → Extrayez l'archive, allez dans le dossier bin/
+   → Copiez "ffmpeg.exe" dans le même dossier que ce fichier
+
+3. Double-cliquez sur "build_windows.bat"
+   → Le script installe les dépendances et construit l'exécutable
+
+4. Le fichier final se trouve dans :  dist\Juste le son.exe
+
+
+────────────────────────────────────────────────────────────
+  COMPILATION — MAC
+────────────────────────────────────────────────────────────
+
+1. Installez Python 3 (si ce n'est pas déjà fait)
+   → https://python.org
+
+2. Téléchargez FFmpeg pour macOS
+   → https://evermeet.cx/ffmpeg/
+   → Téléchargez la dernière version
+   → Copiez le binaire "ffmpeg" dans le même dossier que ce fichier
+
+3. Ouvrez le Terminal dans ce dossier, puis exécutez :
+   chmod +x build_mac.sh && ./build_mac.sh
+
+4. L'application finale se trouve dans :  dist/Juste le son.app
+
+
+────────────────────────────────────────────────────────────
+  DÉPLOIEMENT SUR CLÉ USB
+────────────────────────────────────────────────────────────
+
+Copiez les deux fichiers sur la clé USB :
+  • Pour les PC       →  "Juste le son.exe"
+  • Pour les Mac      →  "Juste le son.app"
+
+Conseils pour les collègues Mac :
+  Au premier lancement, macOS peut bloquer l'application.
+  Solution : Clic droit sur l'app → "Ouvrir" → "Ouvrir quand même"
+
+
+────────────────────────────────────────────────────────────
+  UTILISATION (pour vos collègues)
+────────────────────────────────────────────────────────────
+
+  ÉTAPE 1  →  Cliquez sur "Ajouter des vidéos"
+              Sélectionnez un ou plusieurs fichiers vidéo
+              (MP4, MOV, AVI, MKV, WMV, et bien d'autres)
+
+  ÉTAPE 2  →  Cliquez sur "Choisir…" pour indiquer
+              où enregistrer les fichiers MP3
+
+  ÉTAPE 3  →  Cliquez sur "CONVERTIR EN MP3"
+              Attendez la fin — une fenêtre vous confirmera
+              le résultat
+
+════════════════════════════════════════════════════════════

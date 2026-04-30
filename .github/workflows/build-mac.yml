@@ -1,0 +1,47 @@
+name: Build macOS App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install pyinstaller customtkinter
+
+      - name: Download static ffmpeg
+        run: |
+          curl -L "https://evermeet.cx/ffmpeg/getrelease/ffmpeg/zip" -o ffmpeg.zip
+          unzip ffmpeg.zip
+          chmod +x ffmpeg
+
+      - name: Build .app bundle
+        run: |
+          pyinstaller \
+            --name "Juste le son" \
+            --windowed \
+            --collect-all customtkinter \
+            --add-binary "ffmpeg:." \
+            juste_le_son.py
+
+      - name: Zip .app (preserving macOS metadata)
+        run: ditto -c -k --keepParent "dist/Juste le son.app" dist/Juste-le-son-mac.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Juste-le-son-mac
+          path: dist/Juste-le-son-mac.zip
+          retention-days: 30
